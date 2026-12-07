@@ -1,0 +1,88 @@
+==============================================================================
+Level 1 — One-factor Vasicek: closed form, Basel, and rho from data
+==============================================================================
+
+[1] The Vasicek loss distribution: same average PD, different rho  (0s)
+    rho   1%: median year 1.95%, 1-in-100 3.36%, 1-in-1,000 3.98%   (default correlation 0.001)
+    rho   5%: median year 1.76%, 1-in-100 5.78%, 1-in-1,000 8.10%   (default correlation 0.007)
+    rho  15%: median year 1.30%, 1-in-100 10.56%, 1-in-1,000 17.63%   (default correlation 0.024)
+    rho  30%: median year 0.71%, 1-in-100 17.57%, 1-in-1,000 33.30%   (default correlation 0.065)
+  ➜ The average is 2% in every row. Rho only changes how the bad years look: at rho 30% a 1-in-1,000 year has ~16x the average default rate. Capital is about that tail.
+  ➜ Asset correlation (rho) is not default correlation: rho 15% means two borrowers' defaults are only 2.4% correlated. Mixing the two up is a classic interview trap.
+
+[2] Basel IRB is the Vasicek 99.9% quantile  (0s)
+    PD 2%, LGD 25%, rho 15%: worst-case PD 17.63%, capital K = 25% x (17.63% - 2%) = 3.91% of exposure
+  ➜ Basel's formula = LGD x (Vasicek 99.9% default rate - PD). Nothing more: the regulator chose the model (Vasicek), the confidence (99.9%) and, for mortgages, rho = 15%.
+
+[3] US annual default rates (loans performing on 1 Jan that default during the year)  (1s)
+    2001-2025: 25 years, 85,550-322,689 loans at risk per year
+    2001  0.87%  #########
+    2002  0.90%  #########
+    2003  0.91%  #########
+    2004  0.78%  ########
+    2005  0.64%  ######
+    2006  0.55%  #####
+    2007  0.75%  #######
+    2008  1.45%  ##############
+    2009  3.14%  ###############################
+    2010  2.65%  ###########################
+    2011  1.94%  ###################
+    2012  1.50%  ###############
+    2013  1.06%  ###########
+    2014  0.77%  ########
+    2015  0.58%  ######
+    2016  0.48%  #####
+    2017  0.50%  #####
+    2018  0.48%  #####
+    2019  0.40%  ####
+    2020  0.38%  ####
+    2021  0.50%  #####
+    2022  0.52%  #####
+    2023  0.49%  #####
+    2024  0.63%  ######
+    2025  0.66%  #######
+  ➜ 25 annual observations, one big crisis. Everything estimated below rests on how 2008-2012 compares with the other 20 years.
+
+[4] Estimate long-run PD and rho three ways  (2s)
+    MLE (probit)                       PD 0.92%   rho 4.3%
+    Method of moments                  PD 0.94%   rho 6.2%
+    MLE (binomial, noise-corrected)    PD 0.92%   rho 4.3%
+  ➜ MLE and the noise-corrected MLE agree because each year has 85k-320k loans: sampling noise is negligible at this size. Method of moments gives more weight to the single extreme year (it matches the variance, which 2009-10 dominates), so its rho is higher.
+
+[5] Block bootstrap: 2,000 resamples of 3-year blocks  (5s)
+    rho 95% interval 0.9% to 7.3% (median 4.2%); resamples with rho >= 15%: 0.0%
+  ➜ The interval is wide (one crisis in 25 years is thin evidence) but it does not reach Basel's 15%. Resamples that miss the crisis blocks give very low rho; that spread is itself a model-risk finding to report, not hide.
+
+[6] Sensitivities: does the answer survive different choices?  (7s)
+    Strict definition (COVID forbearance counted)        PD 1.06%  rho 5.2%
+    Seasoned book only, 2003-2025                        PD 0.92%  rho 4.6%
+    Pre-COVID, 2001-2019                                 PD 1.05%  rho 4.6%
+    Without the crisis years 2008-2012                   PD 0.64%  rho 1.0%
+    Quarterly data (quarterly PD and rho)                PD 0.23%  rho 3.4%
+  ➜ Counting COVID forbearance as default raises rho: one fake crisis year adds variance. Dropping 2008-12 collapses rho, proving the estimate is essentially 'how bad was the GFC'.
+  ➜ Quarterly rho is lower because the GFC was spread over ~16 quarters: each single quarter is only moderately bad. Vasicek has no memory, so a slow-burning crisis looks like several mild years. That is a real limitation, and Basel's 15% partly covers it.
+    Region West       PD 0.86%  rho 7.1% [1.2%-11.5%]  worst 2009 3.97%
+    Region South      PD 1.01%  rho 4.0% [1.0%-6.5%]  worst 2009 3.23%
+    Region Midwest    PD 0.89%  rho 3.9% [1.2%-6.2%]  worst 2009 2.70%
+    Region Northeast  PD 0.85%  rho 3.4% [0.7%-5.4%]  worst 2009 2.52%
+  ➜ The West has the highest rho: its housing boom and bust (CA, NV, AZ) was the most extreme. Different regions with different rhos is exactly why Level 6 moves to a multivariate (multi-factor) copula.
+
+[7] How rare was 2009?  (13s)
+    worst year 2009: 3.14% of performing loans defaulted
+    with fitted rho 4.3%: a 1-in-209-year event; 1-in-1,000 year = 3.96%
+    with Basel rho 15%:   a 1-in-20-year event; 1-in-1,000 year = 10.41%
+  ➜ Basel's 15% plans for a year in which 10.4% of prime mortgages default: 3.3x the worst year of the worst US housing crash since the 1930s. For this (prime, agency) book Basel is conservative, by design: the 15% was set for all mortgage books, including subprime, across countries.
+
+[8] Capital: fitted rho vs Basel's 15%  (13s)
+    LGD placeholder: pooled realised severity 44.0% on 19,681 resolved defaults (Level 3 replaces this with a model)
+    fitted rho           rho   4.3%  EL 0.41%  capital K 1.34%  (RWA  16.7 per 100 lent)
+    fitted, 2.5th pct    rho   0.9%  EL 0.41%  capital K 0.42%  (RWA   5.3 per 100 lent)
+    fitted, 97.5th pct   rho   7.3%  EL 0.41%  capital K 2.09%  (RWA  26.2 per 100 lent)
+    Basel mortgage       rho  15.0%  EL 0.41%  capital K 4.17%  (RWA  52.2 per 100 lent)
+  ➜ Same PD, same LGD: Basel's rho needs 3.1x the capital the data supports. This is the gap the rest of the project tests: is the low rho real, or an artefact of the Gaussian copula and a one-year, memoryless model? Student-t (Level 7) and multi-factor (Level 6) versions answer that.
+
+[9] India: rho by sector from RBI fresh-slippage ratios  (13s)
+    no data yet in data\raw\india\rbi_fsr\sector_slippage.csv (an empty template was created)
+  ➜ Waiting for RBI FSR sector slippage data. Same code, same estimators, run per sector.
+
+Done in 13s

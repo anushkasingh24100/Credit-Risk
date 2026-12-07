@@ -1,0 +1,8 @@
+{
+  "n_train": 14412,
+  "deviance": 7557.1625696825895,
+  "null_deviance": 9373.687223585923,
+  "pseudo_r2_deviance": 0.19378976603066322,
+  "mean_accounting_lgd_losses": 0.5142594495721526,
+  "mean_economic_lgd_losses": 0.5669920799651362
+}

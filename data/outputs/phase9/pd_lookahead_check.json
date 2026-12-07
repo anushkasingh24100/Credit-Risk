@@ -1,0 +1,22 @@
+{
+  "train_rows": 1006237,
+  "train_rows_after_2018": 70802,
+  "train_defaults": 19062,
+  "train_defaults_after_2018": 470,
+  "as_built": {
+    "delta": -0.661682868735958,
+    "test_auc_to_2018": 0.896725656227272,
+    "expected_defaults_never": 272.0046202511291,
+    "expected_defaults_reperforming": 224.92981524285617,
+    "missing": 0,
+    "expected_loss_1y": 10912190.534096297
+  },
+  "to_2018": {
+    "delta": -0.6592203594375513,
+    "test_auc_to_2018": 0.8966428985059705,
+    "expected_defaults_never": 277.23301559001624,
+    "expected_defaults_reperforming": 231.37591572027475,
+    "missing": 0,
+    "expected_loss_1y": 11162187.29784964
+  }
+}

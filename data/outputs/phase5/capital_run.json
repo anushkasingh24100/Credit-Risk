@@ -1,0 +1,57 @@
+{
+  "reporting_date": 201912,
+  "reconciliation_phase3b": {
+    "loans_phase5": 71750,
+    "loans_phase3b": 71750,
+    "unmatched": 0,
+    "max_abs_pd_diff": 0.0
+  },
+  "ttc": {
+    "long_run_rate": 0.010359561945427375,
+    "recent_rate": 0.004603905843639182,
+    "odds_multiplier": 2.25016807408003
+  },
+  "downturn": {
+    "cumulative_fall": -0.13601450821420946,
+    "worst_annual": -0.07158096863665453,
+    "years": [
+      2008,
+      2009,
+      2010
+    ]
+  },
+  "rho_estimated": 0.047646898687787424,
+  "rho_info": {
+    "bootstrap_rho_5_50_95": [
+      0.01159685333634023,
+      0.042358256519091725,
+      0.06596725201592799
+    ],
+    "bootstrap_pd_5_50_95": [
+      0.00715603430227922,
+      0.010709246538927145,
+      0.015359566397138502
+    ],
+    "lag1_autocorrelation_probit": 0.8067206532702799,
+    "rate_2009": 0.03137433771395759,
+    "return_period_2009_fitted_rho": 94.33342757846334,
+    "return_period_2009_regulatory_rho": 16.78956513872428,
+    "q999_fitted": 0.045985487817736856,
+    "q999_regulatory": 0.11170706750323078
+  },
+  "el_vs_provisions": {
+    "el_regulatory": 56332496.9475138,
+    "ifrs9_provisions": 34625026.25245605,
+    "cecl_provisions": 41331521.38687025,
+    "shortfall_vs_ifrs9": 21707470.69505775
+  },
+  "loss_distribution": {
+    "z_star": -3.090232306167813,
+    "L_star": 193271234.45761186,
+    "sum_K": 156598285.02563477,
+    "sum_EL": 36672949.43197705,
+    "EL_quadrature": 36672948.69106575,
+    "ead_performing": 8915140253.1
+  },
+  "ead_total": 9037324188.78
+}

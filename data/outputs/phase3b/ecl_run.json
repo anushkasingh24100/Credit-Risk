@@ -1,0 +1,22 @@
+{
+  "reporting_date": 201912,
+  "performing_rows": 68132,
+  "excluded_missing_inputs": 371,
+  "previously_defaulted_open": 4844,
+  "stage3_in_default": 766,
+  "stage3_excluded_missing_inputs": 19,
+  "reperforming": 4078,
+  "reperforming_excluded_missing_inputs": 89,
+  "n_years": 30,
+  "prepayment_rate": 0.15,
+  "weights": {
+    "base": 0.6,
+    "upside": 0.2,
+    "downside": 0.2
+  },
+  "long_run": {
+    "ur_chg": -0.08571428571428572,
+    "hpi_chg": 0.03470140740912457
+  },
+  "calibration_delta": -0.6616828687359451
+}

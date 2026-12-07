@@ -1,0 +1,67 @@
+file,position,official_name,code_name,official_type
+origination,1,Classic FICO,fico,Numeric
+origination,2,First Payment Date,first_pay_date,Date
+origination,3,First Time Homebuyer Indicator,first_time_buyer,Alpha
+origination,4,Maturity Date,maturity_date,Date
+origination,5,Metropolitan Statistical Area (MSA) Or Metropolitan Division,msa,Numeric
+origination,6,Mortgage Insurance Percentage (MI %),mi_pct,Numeric
+origination,7,Number of Units,n_units,Numeric
+origination,8,Occupancy Status,occupancy,Alpha
+origination,9,Original Combined Loan-to-Value (CLTV),cltv,Numeric
+origination,10,Original Debt-to-Income (DTI) Ratio,dti,Numeric
+origination,11,Original UPB,orig_upb,Numeric
+origination,12,Original Loan-to-Value (LTV),ltv,Numeric
+origination,13,Original Interest Rate,orig_rate,"Numeric - 6,3"
+origination,14,Channel,channel,Alpha
+origination,15,Prepayment Penalty Indicator,ppm_flag,Alpha
+origination,16,Amortization Type,amort_type,Alpha
+origination,17,Property State,state,Alpha
+origination,18,Property Type,property_type,Alpha
+origination,19,Postal Code,postal_code,Alpha
+origination,20,Loan Identifier,loan_id,Alpha Numeric - PYYQnXXXXXXX
+origination,21,Loan Purpose,loan_purpose,Alpha
+origination,22,Original Loan Term,orig_term,Numeric
+origination,23,Number of Borrowers,n_borrowers,Numeric
+origination,24,Seller Name,seller,Alpha Numeric
+origination,25,Super Conforming Flag,super_conforming,Alpha
+origination,26,Pre-HARP Loan Sequence Number,pre_harp_loan_id,Alpha Numeric - PYYQnXXXXXXX
+origination,27,Special Eligibility Program,program,Alpha Numeric
+origination,28,HARP Indicator,harp,Alpha
+origination,29,Property Valuation Method,valuation_method,Numeric
+origination,30,Interest Only (I/O) Indicator,io_flag,Alpha
+origination,31,VantageScore 4.0,vantage,Numeric
+performance,1,Loan Identifier,loan_id,Alpha Numeric - PYYQnXXXXXXX
+performance,2,Period,period,Date
+performance,3,Current Actual UPB,current_upb,"Numeric - 12,2"
+performance,4,Current Loan Delinquency Status,dlq_status,Alpha Numeric
+performance,5,Loan Age,loan_age,Numeric 
+performance,6,Remaining Months to Legal Maturity,remaining_months,Numeric 
+performance,7,Underwriting Defect and Major Servicing Defect Settlement Date,defect_settlement_date,Date
+performance,8,Modification Flag,mod_flag,Alpha
+performance,9,Zero Balance Code,zb_code,Numeric
+performance,10,Zero Balance Effective Date,zb_date,Date
+performance,11,Current Interest Rate,current_rate,"Numeric - 8,3"
+performance,12,Current Non-Interest Bearing UPB,non_int_upb,Numeric
+performance,13,Due Date of Last Paid Installment (DDLPI),ddlpi,Date
+performance,14,MI Recoveries,mi_recoveries,"Numeric - 12,2"
+performance,15,Net Sales Proceeds,net_sales_proceeds,"Numeric - 12,2"
+performance,16,Non MI Recoveries,non_mi_recoveries,"Numeric - 12,2"
+performance,17,Total Expenses,total_expenses,"Numeric - 12,2"
+performance,18,Legal Costs,legal_costs,"Numeric - 12,2"
+performance,19,Maintenance and Preservation Costs,maint_costs,"Numeric - 12,2"
+performance,20,Taxes and Insurance,taxes_insurance,"Numeric - 12,2"
+performance,21,Miscellaneous Expenses,misc_expenses,"Numeric - 12,2"
+performance,22,Actual Loss,actual_loss,"Numeric - 12,2"
+performance,23,Cumulative Modification Costs,cum_mod_cost,"Numeric - 12,2"
+performance,24,Interest Rate Step Indicator,step_rate,Alpha
+performance,25,Payment Deferral Flag,deferral_flag,Alpha
+performance,26,Estimated Loan-to-Value (ELTV),eltv,Numeric
+performance,27,Zero Balance Removal UPB,zb_removal_upb,"Numeric - 12,2"
+performance,28,Delinquent Accrued Interest,dlq_accrued_interest,"Numeric - 12,2"
+performance,29,Delinquency Due to Disaster,disaster_dlq,Alpha
+performance,30,Borrower Assistance Plan,assistance_plan,Alpha
+performance,31,Current Period Modification Costs,curr_mod_cost,"Numeric - 12,2"
+performance,32,Current Interest Bearing UPB,int_bearing_upb,"Numeric - 12,2"
+performance,33,Mortgage Insurance Cancellation Indicator,mi_cancel,Alpha
+performance,34,Servicer Name,servicer,Alpha Numeric
+performance,35,Bankruptcy Cramdown Costs,cramdown_costs,"Numeric - 12,2"

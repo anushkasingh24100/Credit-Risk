@@ -1,0 +1,106 @@
+{
+  "estimation_years": [
+    2000,
+    2019
+  ],
+  "rho_national_phase5": 0.0476989471026987,
+  "avg_pair_corr_regions_estimated": 0.048680455015518445,
+  "at_risk_weights": {
+    "Northeast": 0.15905935859638118,
+    "Midwest": 0.26246551330838036,
+    "South": 0.33516585710323715,
+    "West": 0.2433092709920013
+  },
+  "checks": {
+    "square": true,
+    "symmetric": true,
+    "unit_diagonal": true,
+    "entries_in_[-1,1]": true,
+    "min_eigenvalue": 0.022641150478873266,
+    "positive_definite": true,
+    "condition_number": 169.88200016807286,
+    "cholesky_max_abs_error": 1.1102230246251565e-16,
+    "check_draws": 200000,
+    "sim_corr_max_abs_error": 0.0002844342664674038,
+    "ks_pvalues_uniform": [
+      0.09936450488424653,
+      0.34251356683085954,
+      0.3291362009777007,
+      0.5074893003501247
+    ],
+    "most_correlated_pair": [
+      "Midwest",
+      "South"
+    ],
+    "r_max": 0.9726374062050132,
+    "kendall_tau_formula": 0.8507311993747393,
+    "kendall_tau_sample_20k": 0.8515092454622731,
+    "spearman_formula": 0.9699635475163391,
+    "spearman_sample": 0.9702036882950701
+  },
+  "grid_interpolation_max_rel_error": 1.3467023904922826e-06,
+  "phase5_L_star": 193271234.45761186,
+  "phase5_sum_K_plus_EL": 193271234.4576118,
+  "book_EL": 36672949.43197705,
+  "book_EL_quadrature_regulatory": 36672949.43197631,
+  "comonotone_q999_regulatory": 193271261.40883276,
+  "bootstrap": {
+    "n": 1000,
+    "draws": 200000,
+    "repaired": 0,
+    "q999_point_same_draws": 185944681.8216927
+  },
+  "eigen_share_first": 0.9615809823643279,
+  "hand_pairs": {
+    "L2": [
+      [
+        1.0,
+        0.0
+      ],
+      [
+        0.6,
+        0.8
+      ]
+    ],
+    "z": [
+      -1.5,
+      0.5
+    ],
+    "y": [
+      -1.5,
+      -0.49999999999999994
+    ],
+    "asset_corr_same_region": 0.15,
+    "asset_corr_cross_region": 0.09,
+    "joint_pd_A_C": 0.000951335807104603,
+    "joint_pd_A_C_independent": 0.0006,
+    "default_corr_A_C": 0.014711192686352856,
+    "joint_pd_A_B": 0.001954206885553922,
+    "default_corr_A_B": 0.03127286755909944
+  },
+  "real_loan": {
+    "loan_id": "F12Q40419884",
+    "state": "CA",
+    "region": "West",
+    "pd": 0.002223057714539662,
+    "lgd": 0.147723165549213,
+    "ead": 100459.68,
+    "implied_factors_2009": {
+      "Northeast": -2.190459451336884,
+      "Midwest": -2.2091739530280194,
+      "South": -2.2653887436212177,
+      "West": -2.305235536748033
+    },
+    "conditional_pd_2009_west_rho015": 0.01712752830875594,
+    "conditional_pd_2009_west_rho_est": 0.011290220891328938,
+    "west_loss_at_2009_factor_rho015": 13769683.41116934,
+    "book_loss_at_2009_factors_rho015": 117872759.4466811
+  },
+  "n_loans": 71750,
+  "loans_by_region": {
+    "South": 23537,
+    "Midwest": 18640,
+    "West": 16339,
+    "Northeast": 13234
+  }
+}

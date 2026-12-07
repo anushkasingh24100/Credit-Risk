@@ -1,0 +1,20 @@
+# Data: licensed downloads (Freddie Mac terms forbid redistribution) and derived files
+data/raw/
+data/processed/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Loan-level outputs: derived row by row from the licensed data
+data/outputs/**/*.parquet
+data/outputs/phase1/odd_loans.csv
+
+# Replaced by reports/carousel/; kept locally only
+reports/deck/
+
+.claude/settings.local.json
+
+# Run logs contain local folder paths
+data/outputs/**/*log.txt

@@ -1,0 +1,4 @@
+segment,stage,loans,realised_defaults,expected_defaults,expected_uncalibrated
+never defaulted,1,66123,150,158.23886704683446,215.792124314367
+never defaulted,2,1638,119,113.76575320429568,131.03538728694625
+re-performing,2,3989,299,224.9298152428563,234.67143876191935

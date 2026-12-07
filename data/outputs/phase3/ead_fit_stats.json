@@ -1,0 +1,42 @@
+{
+  "development": {
+    "balance": {
+      "n": 27457,
+      "mean_actual": 178708.31584477544,
+      "mean_predicted": 179914.49642786905,
+      "mae": 1224.9664759442035,
+      "rmse": 4116.4698399273975,
+      "r2": 0.9981566003681008
+    },
+    "scheduled": {
+      "n": 27455,
+      "mean_actual": 178693.96839883443,
+      "mean_predicted": 178233.1069783848,
+      "mae": 632.9795397293444,
+      "rmse": 3772.9039044315314,
+      "r2": 0.9984510961414887
+    },
+    "rows_without_remaining_term": 2,
+    "zero_balance_default_rows_using_removal_upb": 617
+  },
+  "out_of_time": {
+    "balance": {
+      "n": 2201,
+      "mean_actual": 163544.10293502954,
+      "mean_predicted": 165020.23054520672,
+      "mae": 1547.5144070876865,
+      "rmse": 2592.6890782017194,
+      "r2": 0.9992754204060864
+    },
+    "scheduled": {
+      "n": 2201,
+      "mean_actual": 163544.10293502954,
+      "mean_predicted": 162598.5209818376,
+      "mae": 1050.4776771761408,
+      "rmse": 2128.4541346385313,
+      "r2": 0.9995116695396951
+    },
+    "rows_without_remaining_term": 0,
+    "zero_balance_default_rows_using_removal_upb": 90
+  }
+}

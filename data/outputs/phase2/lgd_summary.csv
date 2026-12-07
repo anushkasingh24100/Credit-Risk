@@ -1,0 +1,3 @@
+resolution,loans,mean_lgd,median_lgd,share_below_0,share_above_1,median_months_to_resolution
+cured,8099,0.0,0.0,0.0,0.0,45.0
+loss,14221,0.5145176093688383,0.4913041063544265,0.02208002250193376,0.07629561915477111,19.0

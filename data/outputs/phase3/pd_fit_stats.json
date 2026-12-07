@@ -1,0 +1,12 @@
+{
+  "converged": true,
+  "iterations": 10,
+  "log_likelihood": -65038.59095674511,
+  "null_log_likelihood": -94485.44987670917,
+  "pseudo_r2": 0.31165495807437293,
+  "aic": 130141.18191349022,
+  "n_train": 1006237,
+  "xgb_best_iteration": 274,
+  "psi_train_vs_oot_logit": 0.5891460111258927,
+  "psi_train_vs_test_logit": 4.190221066932058e-05
+}

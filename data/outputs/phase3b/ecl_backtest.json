@@ -1,0 +1,9 @@
+{
+  "expected_defaults": 272.0046202511301,
+  "expected_defaults_uncalibrated": 346.82751160131323,
+  "realised_defaults_2020": 269,
+  "expected_12m_loss_undiscounted": 5025881.051033601,
+  "realised_loss_resolved_defaults": 1669203.777438632,
+  "defaults_resolved": 175,
+  "defaults_unresolved_or_other": 94
+}

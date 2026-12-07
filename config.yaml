@@ -1,0 +1,158 @@
+# Project settings. Every script and notebook reads its inputs from here.
+# Paths are relative to the project root.
+# Decisions approved at the end of Phase 1 (2 Dec 2026) are marked [D1]..[D9];
+# reports/phase1_inspection.md section 8 explains each.
+
+paths:
+  raw_freddie: data/raw/US/freddie mac      # sample_YYYY.zip + file_layout + user_guide (never modified)
+  raw_macro: data/raw/macro/fred            # FRED CSVs exactly as downloaded (never modified)
+  raw_merton: data/raw/merton                # SEC company facts, daily prices, DGS1 (never modified)
+  processed: data/processed                 # parquet built from raw (reproducible, not committed)
+  outputs: data/outputs                     # tables and charts produced by scripts and notebooks
+
+data:
+  # [D1] Develop on 2005-2010 (spec), test out-of-time on 2011-2012, and use every
+  # vintage on disk for the long annual default-rate history behind Vasicek rho.
+  development_vintages: [2005, 2006, 2007, 2008, 2009, 2010]
+  out_of_time_vintages: [2011, 2012]
+  history_vintages: [1999, 2026]            # inclusive range, used for default-rate series only
+  layout_file: file_layout_july_2026.xlsx
+  csv_block_bytes: 33554432                 # stream large monthly files in 32 MB blocks
+
+# [D3] Default = first month 90+ days past due, or a credit-event exit.
+# Months in a forbearance plan or flagged as disaster-related do NOT count: the
+# borrower has an agreed pause in payments, which is not a default. The version
+# that counts them is kept as a sensitivity (default_month_strict): applied
+# mechanically it makes COVID (2020) look worse than 2008, which is how we found
+# out how Freddie reports forbearance.
+default:
+  dpd_months: 3                             # 3 missed payments = 90+ days past due
+  credit_event_zero_balance_codes: ["02", "03", "09", "15"]
+  exclude_forbearance_months: true
+
+# [D4] PD modelling table: every loan performing at 31 December -> one row;
+# target = default in the next 12 months.
+pd:
+  snapshot_month: 12
+  horizon_months: 12
+  trailing_months: 12                       # window for "times late in the last year" features
+
+# [D6] LGD over all resolved defaults: credit-event loss, or 0 for a later cure (paid off).
+lgd:
+  cure_codes: ["01"]                        # default followed by full payoff = cured, loss 0
+  excluded_codes: ["16", "96"]              # reperforming sale / lender repurchase: no loss published
+
+# [D5] Macro data from FRED (public CSV, no registration).
+# Lags avoid look-ahead: a value is used only once it would have been published.
+macro:
+  fred_url: https://fred.stlouisfed.org/graph/fredgraph.csv?id={series}
+  national_unemployment: UNRATE             # monthly, %, seasonally adjusted
+  state_unemployment: "{state}UR"           # monthly, %, seasonally adjusted
+  national_hpi: USSTHPI                     # FHFA all-transactions house price index, quarterly
+  state_hpi: "{state}STHPI"
+  unemployment_lag_months: 1
+  hpi_lag_quarters: 1
+
+# Phase 3b: expected credit loss (approved P2, P3, P5). All values are assumptions, stated
+# openly; scenario paths are anchored on FRED national history known at the reporting date.
+ecl:
+  reporting_date: 201912                    # 31 Dec 2019: pre-COVID book, 2020 outcomes known for a backtest
+  calibration:                              # [P2] intercept shift for post-crisis (2011+) vintages
+    segment_min_vintage: 2011
+    fit_snapshot_years: [2011, 2016]
+    check_snapshot_years: [2017, 2024]
+  scenario_weights: {base: 0.6, upside: 0.2, downside: 0.2}
+  forecast_years: 3                         # scenario paths for years 1-3, then the long-run average
+  macro_history_years: [1991, 2018]         # base = mean, upside = favourable quartile of annual changes
+  downside_years: [2008, 2009, 2010]        # downside = the actual national path of these years
+  prepayment_rate: 0.15                     # annual, among surviving loans: 2011-18 average of the OOT book
+  prepayment_sensitivity: [0.08, 0.25]
+  sicr: {relative: 2.0, absolute: 0.005}    # Stage 2 if PD >= 2x initial PD and >= +0.5 pp (plus backstops)
+  max_years: 30
+
+merton:
+  n_listed_companies: 5                     # [D9] hypothetical company + 5 listed US companies (Phase 4)
+  price_start: "2007-01-01"
+  price_end: "2025-01-01"
+  risk_free_series: DGS1                    # 1-year Treasury yield, % (FRED)
+  spread_benchmarks: [BAA10Y, AAA10Y]       # Moody's Baa / Aaa corporate yield minus 10-year Treasury, % (FRED)
+  case_study: [MSFT, T, BA, DAL, RCL]       # the 5 used (classified balance sheet, one share class)
+  horizon_years: 1.0
+  vol_window_days: 252                      # equity volatility: past year of daily log returns
+  statement_lag_months: 3                   # a balance sheet is used only from 3 months after its date
+  default_point_long_term_weight: 0.5       # KMV: D = current liabilities + 0.5 x long-term liabilities
+  first_date: "2009-06-30"
+  last_date: "2024-12-31"
+  hypothetical:                             # SYNTHETIC worked examples ($m), labelled as such
+    - {name: "Alpha (safe)",       E: 600, sigma_E: 0.25, D: 400, r: 0.04, T: 1.0}
+    - {name: "Beta (middle)",      E: 200, sigma_E: 0.50, D: 500, r: 0.04, T: 1.0}
+    - {name: "Gamma (distressed)", E: 40,  sigma_E: 0.80, D: 300, r: 0.04, T: 1.0}
+  companies:                                # candidates; the case study uses 5 (see model_development.md)
+    - {ticker: MSFT, cik: 789019,  name: Microsoft}
+    - {ticker: T,    cik: 732717,  name: AT&T}
+    - {ticker: F,    cik: 37996,   name: Ford Motor}
+    - {ticker: PHM,  cik: 822416,  name: PulteGroup}
+    - {ticker: LEN,  cik: 920760,  name: Lennar}
+    - {ticker: CCL,  cik: 815097,  name: Carnival}
+    - {ticker: BA,   cik: 12927,   name: Boeing}
+    - {ticker: DAL,  cik: 27904,   name: Delta Air Lines}
+    - {ticker: RCL,  cik: 884887,  name: Royal Caribbean}
+
+# Phase 5: Vasicek one-factor model and Basel IRB capital (indicative; no compliance claim)
+irb:
+  rho_estimation_years: [2000, 2019]        # history known at the 31 Dec 2019 reporting date
+  rho_full_years: [2000, 2025]              # all complete cohort years, for comparison
+  regulatory_rho: 0.15                      # Basel residential mortgage asset correlation (CRE31)
+  confidence: 0.999
+  pd_floor: 0.0005                          # Basel III (2017) retail PD floor, 0.05%
+  lgd_floor: 0.05                           # Basel III (2017) residential mortgage LGD floor, 5%
+  ttc_long_run_years: [2000, 2019]          # long-run average default rate for the TTC scalar
+  ttc_recent_years: [2017, 2019]            # the recent (point-in-time) level it is compared with
+  downturn_years: [2008, 2009, 2010]        # downturn LGD: house values cut by the cumulative fall in these years
+  bootstrap: {n: 2000, block: 3}
+  monte_carlo_draws: 1000000                # factor draws for the loss-distribution check
+
+# Phase 6: multivariate (regional multi-factor) Gaussian copula
+copula:
+  regions: [Northeast, Midwest, South, West]   # US Census regions = the systematic factors
+  estimation_years: [2000, 2019]              # as V5: history known at the 31 Dec 2019 reporting date
+  full_years: [2000, 2025]                    # comparison window
+  primary_loading: 0.15                       # within-region asset correlation, as V1 (Basel residential)
+  confidence: [0.99, 0.999]
+  factor_draws: 1000000                       # Monte Carlo draws of the 4 regional factors
+  grid: {lo: -8.0, hi: 8.0, n: 3201}          # factor grid for each region's conditional loss L_r(y)
+  bootstrap: {n: 1000, block: 3, draws: 200000}
+  check_draws: 200000                         # draws for the copula property checks
+
+# Phase 7: portfolio loss engine, VaR, ES and economic capital (indicative; no compliance claim)
+portfolio:
+  confidence: [0.99, 0.999, 0.9997]          # 99.97% ~ the default rate of an AA-rated bank
+  ec_confidence: 0.999                       # primary EC = VaR(99.9%) - EL, comparable with IRB
+  loan_level_draws: 200000                   # scenarios simulated loan by loan (primary)
+  precision_draws: 10000000                  # factor-level precision run for the headline EC (blocks of 1M)
+  loan_level_draws_one_factor: 100000        # loan-level one-factor benchmark
+  chunk: 250                                 # scenarios per block (memory: ~70 MB per block)
+  pd_bands: [0, 0.001, 0.0025, 0.005, 0.01, 0.02, 0.05, 0.2, 1]
+  lgd_link_years: [2000, 2019]               # regional house prices vs regional factors (as V5)
+  house_value_exponent: 0.5                  # house value at default = value x (1 + H)^0.5, as Phase 5 best estimate
+
+compute:
+  n_jobs: 2                                 # ~5 GB RAM on this machine: keep parallel reads low
+  seed: 42
+
+# Phase 8: stress testing and model validation (indicative; no compliance claim)
+stress:
+  horizon_years: 3                          # 3 projection years from the 31 Dec 2019 reporting date
+  crisis_years: [2008, 2009, 2010]          # the "2008 case": actual changes of these years
+  # baseline = Phase 3b base (long-run national averages); adverse = the national 2008-10 path in
+  # every state (= Phase 3b downside); severe = each state's own 2008-10 path (state replay)
+  pd_lag: 1                                 # 1 = the PD model as estimated (macro lagged a year); 0 = sensitivity
+  backtest_book: 200712                     # the stress machinery replayed on the Dec 2007 book
+  reverse_k_max: 6.0                        # largest multiple of the severe shocks searched in the reverse stress
+validation:
+  reperforming_snapshots: [201212, 201312, 201412, 201512, 201612, 201712, 201812, 201912]
+  reperforming_fit_years: [2012, 2016]      # E5(c): fit the previously-defaulted flag, test on 2017-2019
+  decay_fit_years: [2011, 2014]             # E4: fit the lateness decay on these books, test on 2015-2017
+  decay_test_years: [2015, 2017]            # (outcomes two and three years later stop before COVID)
+  traffic_light: [0.95, 0.999]              # Basel-style zones for the correlation-adjusted calibration test
+  psi_bins: 10

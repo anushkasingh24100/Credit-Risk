@@ -1,0 +1,44 @@
+==============================================================================
+Level 0 — Data pipeline (US Freddie Mac + India L&T)
+==============================================================================
+
+[1] US: loading parquet built earlier (use --rebuild to redo)  (0s)
+
+[2] US: data quality checks  (1s)
+    loans with no monthly rows yet: 16 (newest vintage, not seasoned)
+    FICO  missing:  0.16%
+    LTV   missing:  0.00%
+    DTI   missing:  6.95%
+    CLTV  missing:  0.00%
+    loss accounting identity holds (to $1) on 100.00% of 19,681 losses
+  ➜ Freddie stores proceeds/recoveries as negative credits; after flipping them, UPB + interest + expenses - proceeds - recoveries reproduces the reported loss.
+    loans that 'default' only while in forbearance/disaster relief: 12,419
+
+[3] US: charts  (1s)
+    charts/level00_us_quarterly_default_rate.png, _region_default_rate.png, _vintage_default.png
+
+[4] US: what the data says  (3s)
+    strict definition: worst quarter 2020Q2 (1.94%); excluding forbearance: worst quarter 2009Q4 (0.98%)
+    COVID peak: 1.94% counting forbearance as default, 0.12% excluding it
+  ➜ Under a mechanical 90-day rule COVID looks twice as bad as 2008. It wasn't: borrowers in forbearance were paused by agreement and almost all resumed. Excluding those months the COVID spike disappears, and so does a 2017 blip (hurricanes Harvey/Irma/Maria).
+    ex-forbearance: 2009-10 peak 0.98% vs 2013-19 median 0.14%
+  ➜ The GFC peak ran ~7x a normal quarter and stayed high for years. That common swing, not the average level, is what the Vasicek ρ in Level 1 measures. Level 1 uses the ex-forbearance series as its base case and the strict one as a sensitivity.
+    worst vintage by 36-month default: 2007 (9.16%); best: 2013 (0.76%)
+  ➜ 2005-07 loans were written into the bubble; vintage (when the loan was made) is as important as the calendar quarter it is observed in.
+
+[5] India: loading L&T parquet built earlier  (3s)
+
+[6] India: what the data says  (3s)
+    disbursed 01 Aug 2018 to 31 Oct 2018; first-EMI default rate 21.7%
+    Very low risk   n= 50,728  default  15.8%
+    Low risk        n= 18,294  default  18.4%
+    Medium risk     n= 12,412  default  25.6%
+    High risk       n= 12,025  default  27.0%
+    Very high risk  n=  9,910  default  30.2%
+    Not scored      n= 12,835  default  21.5%
+    No history      n=116,950  default  23.1%
+  ➜ 50% of borrowers have no bureau record — a new-to-credit book. The PD model has to work without a score for half of it.
+  ➜ Default rates run from 16% to 30% across bands, so the bureau score carries signal, but 1 in 5 defaults even in the best band: first-EMI default is partly about intent and documentation, not only credit quality.
+  ➜ Default by state ranges 12%–31% across 22 (anonymised) states, but all loans are from one quarter, so this data cannot give a correlation over time. India's ρ comes from RBI sector data instead.
+
+Done in 3s
