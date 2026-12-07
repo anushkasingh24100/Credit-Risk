@@ -48,7 +48,7 @@ Detail:
 **2. Ordinary calibration tests reject good models in every recession.**
 - On 48,441 loans, the 2008 cohort is 11.6 standard deviations above prediction under a binomial test.
 - Correct for the correlation the model leaves unexplained (ρ_res = 0.55%) and the same miss has p = 0.054: green, just.
-- The macro inputs explain about 89% of the systemic swing in default rates.
+- The model's inputs, taken together, explain about 89% of the shared swing in default rates (measured on the same years).
 
 **3. A late loan stays risky for years, but the ECL projection forgot it.**
 - From year 2, Phase 3b reset every survivor to "current".

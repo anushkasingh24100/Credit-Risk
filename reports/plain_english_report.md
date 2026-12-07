@@ -51,7 +51,7 @@ Multiply the three and you get the loss to expect:
 
 **Yes. Each of the 71,750 loans has its own PD, its own LGD and its own amount owed.** We did not give a whole group the same number.
 
-Here is one real loan. The borrower has a credit score of 808, and the debt is only 26% of the house's value.
+Here is one real loan, followed by what happens when you do the same for every loan. This borrower has a credit score of 808, and the debt is only 26% of the house's value.
 
 ![One loan, three numbers](carousel/slides/slide_02.png)
 
@@ -70,15 +70,19 @@ Adding up all 71,750 answers gives **$10.9 million** for the next year.
 - We tested them on loans they had never seen, including loans made in 2011 and 2012.
 - Nothing was made up. Invented numbers appear only in small teaching examples and code tests, and they are labelled.
 
-![Default rate through time](carousel/slides/slide_03.png)
+![Default rate through time](carousel/slides/slide_01.png)
 
 ## 4. How do we know who might stop paying?
 
 We showed the model past loans and what happened to each. It learned which facts came before trouble. The clearest one is already being late.
 
-![Who stops paying](carousel/slides/slide_04.png)
+![Who defaults](carousel/slides/slide_03.png)
 
 **How good is it?** Take one borrower who defaulted and one who didn't. The model picks the right one as riskier 90% of the time. That score is called the **AUC** (0.90). Guessing would score 0.50.
+
+**Does it work in good years and bad?** It followed the 2008 crisis up and back down, though it was too low at the peak.
+
+![The model through time](carousel/slides/slide_04.png)
 
 **Was it right about the future?** We retrained it using only what was known in December 2019, then compared it with 2020:
 
@@ -108,9 +112,13 @@ Two pots, for two different jobs:
 | **Set aside now** (ECL) | Losses you can see coming | $42M | Money saved for the yearly car service |
 | **Safety buffer** (capital) | A terrible year you can't predict | $173M | Emergency savings for losing your job |
 
+Most of the first pot goes to a small group of troubled loans:
+
+![Money set aside](carousel/slides/slide_06.png)
+
 To size the buffer we asked a computer to imagine 10 million possible years and looked at the very worst ones.
 
-![How much to hold](carousel/slides/slide_06.png)
+![The safety buffer](carousel/slides/slide_07.png)
 
 ### Why are there several "expected loss" numbers?
 
@@ -126,7 +134,7 @@ Because each answers a different question:
 
 Because borrowers fail **together**. They share one economy.
 
-![Why the buffer is so big](carousel/slides/slide_07.png)
+![Why the buffer is so big](carousel/slides/slide_08.png)
 
 Think of umbrellas. If people lost theirs at random, a shop could guess how many it would sell each day. When it rains, everyone wants one at once. A recession is the rain.
 
@@ -136,12 +144,12 @@ We also checked whether spreading loans across four regions of the US would help
 
 Yes, and this was the most useful part of the project.
 
-![The 2008 test](carousel/slides/slide_08.png)
+![The 2008 test](carousel/slides/slide_09.png)
 
 - **What went wrong.** The model assumed that a borrower who was late this year would be back to normal next year. Many weren't.
 - **What we changed.** Late loans now stay risky for longer, and loans that defaulted before get a higher PD. The money set aside rose from $35M to $42M.
 - **The crisis estimate.** We scaled it up by the amount the model had missed, from $43M to $73M. A second method gives $84M. The two share some inputs, so this is a cross-check and not proof.
-- **What would break the lender?** Something about twice as bad as 2008 would use up both pots.
+- **What would break the lender?** In the original model, something about twice as bad as 2008 would use up both pots. That model underestimated 2008, so the true breaking point is probably nearer than that.
 
 ## 9. Who would use this?
 

@@ -111,3 +111,7 @@ Settings (paths, vintages, default definition, seed) live in [config.yaml](confi
 | `reports/` | Phase 1–2 reports, [model_development.md](reports/model_development.md), [model_validation.md](reports/model_validation.md), [findings.md](reports/findings.md), redo-by-hand `walkthroughs/`, `figures/`, the [plain-English report](reports/plain_english_report.md) and the LinkedIn `carousel/` |
 | `tests/` | pytest suite |
 | `archive/pre_spec/` | Earlier exploratory work, kept for reference only (not approved under this spec) |
+
+## Licence
+
+The code and documents are under the [MIT Licence](LICENSE). It doesn't cover Freddie Mac's data, which has its own terms.
